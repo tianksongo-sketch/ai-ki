@@ -5,7 +5,7 @@ export default async function handler(req) {
 
   let b;
   try { b = await req.json(); } catch { return new Response('JSON tidak valid', { status: 400 }); }
-  const { type, baseUrl, key, model, messages } = b;
+  const { type, baseUrl, key, model, messages, system } = b;
 
   let u;
   try { u = new URL(baseUrl); } catch { return new Response('Base URL tidak valid', { status: 400 }); }
@@ -25,14 +25,19 @@ export default async function handler(req) {
     headers['x-api-key'] = key;
     headers['anthropic-version'] = '2023-06-01';
     body = { model, max_tokens: 4096, stream: true, messages };
+    if (system) body.system = system;
   } else if (type === 'responses') {
     url = base + '/responses';
     headers['Authorization'] = 'Bearer ' + key;
     body = { model, stream: true, input: messages };
+    if (system) body.instructions = system;
   } else {
     url = base + '/chat/completions';
     headers['Authorization'] = 'Bearer ' + key;
-    body = { model, stream: true, messages };
+    body = {
+      model, stream: true,
+      messages: system ? [{ role: 'system', content: system }, ...messages] : messages,
+    };
   }
 
   try {
