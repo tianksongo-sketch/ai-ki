@@ -23,15 +23,36 @@ aside h1{font:400 24px Georgia,serif;padding:8px}
 .ci i{font-style:normal;color:var(--mu);padding:0 6px}
 #scrim{display:none}
 main{flex:1;display:flex;flex-direction:column;min-width:0}
-header{display:flex;align-items:center;justify-content:space-between;padding:8px 10px}
-header button{font-size:22px;width:44px;height:44px;border-radius:50%}
+header{display:flex;align-items:center;gap:6px;padding:8px 10px}
+header button{font-size:22px;width:44px;height:44px;border-radius:50%;flex:none}
 #menu{display:none}
-#model{background:var(--sv);border:0;border-radius:20px;padding:9px 14px;max-width:60vw}
+#model{flex:1;min-width:0;background:var(--sv);border:0;border-radius:20px;padding:9px 14px;text-overflow:ellipsis}
 #msgs{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:18px;max-width:760px;width:100%;margin:0 auto}
-.u{align-self:flex-end;background:var(--sv);padding:12px 16px;border-radius:20px;max-width:85%;white-space:pre-wrap;word-break:break-word}
-.a{white-space:pre-wrap;word-break:break-word}
+.u{align-self:flex-end;background:var(--sv);padding:12px 16px;border-radius:20px;max-width:85%;white-space:pre-wrap;word-break:break-word;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.a{word-break:break-word}
+.ap{white-space:pre-wrap}
 .a code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
 .a :not(pre)>code{background:var(--sv);padding:1px 5px;border-radius:5px}
+.ed{align-self:flex-end;width:min(100%,85%);background:var(--sv);border-radius:20px;padding:10px 12px}
+.ed textarea{width:100%;background:none;border:0;outline:0;resize:none;min-height:48px;padding:4px}
+.ed .row{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.ed .row button{padding:8px 14px;border-radius:12px;background:var(--bg)}
+.ed .row .pri{background:var(--ac);color:#fff}
+.acts{display:flex;gap:2px;margin-top:4px;color:var(--mu)}
+.acts button{width:36px;height:36px;border-radius:8px;display:grid;place-items:center}
+.acts button:active,.acts button:hover{background:var(--sv)}
+.think{display:flex;align-items:center;gap:10px;color:var(--mu);padding:6px 0}
+.th{margin-bottom:8px;color:var(--mu);font-size:14px}
+.th summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:4px 0}
+.th summary::-webkit-details-marker{display:none}
+.th .tb{white-space:pre-wrap;border-left:2px solid var(--sv);padding:4px 0 4px 12px;margin-top:4px}
+.spark{width:20px;height:20px;color:var(--ac);flex:none}
+.spark.spin{animation:spin 2.4s linear infinite}
+.spark.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+.shim{background:linear-gradient(90deg,var(--mu) 0%,var(--tx) 50%,var(--mu) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 1.8s linear infinite}
+@keyframes sh{from{background-position:200% 0}to{background-position:-200% 0}}
 .hi{margin:auto;font:400 34px/1.25 Georgia,serif;padding:24px;text-align:left}
 .hi small{display:block;font:15px system-ui;color:var(--mu);margin-top:12px}
 #err{color:var(--er);font-size:13px;padding:0 20px;cursor:pointer;word-break:break-word}
@@ -54,20 +75,14 @@ dialog::backdrop{background:#0008}
 .dl{padding:20px;display:flex;flex-direction:column;gap:10px}
 .dl h2{font:400 22px Georgia,serif}
 .dl label{font-size:13px;color:var(--mu);margin-bottom:-4px}
-.dl input,.dl select,.dl textarea{background:var(--sf);border:1px solid var(--sv);border-radius:10px;padding:10px;width:100%}
+.dl input,.dl select{background:var(--sf);border:1px solid var(--sv);border-radius:10px;padding:10px;width:100%}
 .cr{display:flex;align-items:center;gap:8px;background:var(--sf);border-radius:12px;padding:10px 12px}
 .cr div{flex:1;min-width:0}.cr small{color:var(--mu);display:block}
+.cr button{width:38px;height:38px;border-radius:10px;background:var(--sv)}
 .hint{font-size:12px;color:var(--mu)}
 .row{display:flex;gap:8px;justify-content:flex-end}
 .row button{padding:10px 18px;border-radius:12px;background:var(--sv)}
 .row .pri{background:var(--ac);color:#fff}
-.ghost{padding:10px;border-radius:10px;background:var(--sv);width:100%}
-#pickbox{display:none;flex-direction:column;gap:6px}
-#cp{max-height:220px;overflow:auto;background:var(--sf);border-radius:10px;padding:4px 8px}
-.pk{display:flex;gap:10px;align-items:center;padding:7px 2px;font-size:14px;word-break:break-all}
-.pk input{width:auto;flex:none}
-
-/* blok kode ala Qwen */
 .cb{background:var(--cb);border:1px solid var(--sv);border-radius:16px;margin:10px 0;overflow:hidden;white-space:normal}
 .ch{display:flex;align-items:center;gap:2px;padding:6px 6px 6px 16px;background:var(--sv)}
 .ch b{flex:1;font-size:15px}
@@ -87,7 +102,6 @@ dialog::backdrop{background:#0008}
 .hljs-number,.hljs-symbol,.hljs-meta{color:var(--n)}
 .hljs-comment,.hljs-quote{color:var(--c);font-style:italic}
 .hljs-title,.hljs-function,.hljs-built_in,.hljs-property,.hljs-attribute,.hljs-selector-class,.hljs-selector-id,.hljs-type{color:var(--f)}
-
 @media(max-width:760px){
  aside{position:fixed;inset:0 auto 0 0;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px #0005}
  body.open aside{transform:none}
@@ -95,8 +109,7 @@ dialog::backdrop{background:#0008}
  #menu{display:block}
 }
 </style>
-<script async src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
-  onload="if(!busy)renderMsgs()"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 </head>
 <body>
 <aside>
@@ -104,7 +117,7 @@ dialog::backdrop{background:#0008}
   <button class="nb" id="new">＋ Chat baru</button>
   <div id="list"></div>
   <button class="nb" id="set">🌐 Bahasa &amp; region</button>
-  <button class="nb" id="cfg">⚙ Koneksi API</button>
+  <button class="nb" id="api">🔑 API &amp; model</button>
 </aside>
 <div id="scrim"></div>
 <main>
@@ -131,33 +144,19 @@ dialog::backdrop{background:#0008}
   </form>
 </main>
 
-<dialog id="dlg">
+<dialog id="adlg">
   <div class="dl">
-    <h2>Koneksi API</h2>
+    <h2>API &amp; model</h2>
     <div id="clist"></div>
-    <form id="cf" style="display:flex;flex-direction:column;gap:8px">
-      <input id="cid" type="hidden">
-      <input id="cn" placeholder="Nama (mis. Qwen)">
-      <select id="ct">
-        <option value="openai">OpenAI-compatible (OpenAI, Qwen, dll)</option>
-        <option value="responses">OpenAI Responses (Codex)</option>
-        <option value="anthropic">Anthropic (Claude)</option>
-      </select>
-      <input id="cu" placeholder="Base URL (mis. https://.../v1)">
-      <input id="ck" type="password" placeholder="API key sk-…" autocomplete="off">
-      <button type="button" class="ghost" id="cl">🔍 Ambil daftar model</button>
-      <div id="pickbox">
-        <input id="cq" placeholder="Cari model…">
-        <div id="cp"></div>
-      </div>
-      <p class="hint" id="cs"></p>
-      <textarea id="cm" rows="2" placeholder="Model terpilih (pisah koma) — bisa juga diketik manual"></textarea>
-      <p class="hint">Gunakan ID model persis seperti di daftar. Key disimpan di browser ini saja.</p>
-      <div class="row">
-        <button type="button" id="cc">Tutup</button>
-        <button class="pri" type="submit">Simpan</button>
-      </div>
-    </form>
+    <label for="cu">Tambah koneksi</label>
+    <input id="cu" placeholder="URL, mis. https://api.openai.com/v1">
+    <input id="ck" type="password" placeholder="API key (sk-…)" autocomplete="off">
+    <p class="hint">Kosongkan URL: key sk-ant- otomatis ke Claude, key lain ke OpenAI. Semua model yang ditemukan langsung muncul di bagian atas chat. Model Codex otomatis memakai endpoint Responses.</p>
+    <p class="hint" id="cs"></p>
+    <div class="row">
+      <button type="button" id="cc">Tutup</button>
+      <button type="button" class="pri" id="cok">Simpan &amp; muat model</button>
+    </div>
   </div>
 </dialog>
 
@@ -170,10 +169,10 @@ dialog::backdrop{background:#0008}
     <select id="sr"></select>
     <label for="sv">Model suara (whisper.cpp)</label>
     <select id="sv">
-      <option value="tiny">Tiny q5_1 — ±31 MB, cepat</option>
-      <option value="base">Base q5_1 — ±57 MB, lebih akurat</option>
+      <option value="tiny">Tiny q5_1, ±31 MB, cepat</option>
+      <option value="base">Base q5_1, ±57 MB, lebih akurat</option>
     </select>
-    <p class="hint">Bahasa dan region dikirim ke model sebagai instruksi sistem. Bahasa yang sama dipakai untuk mengenali suaramu. Model suara diunduh sekali lalu disimpan di browser.</p>
+    <p class="hint">Bahasa dan region dikirim ke model sebagai instruksi sistem. Model suara diunduh sekali lalu disimpan di browser.</p>
     <div class="row"><button type="button" class="pri" id="sc">Selesai</button></div>
   </div>
 </dialog>
@@ -182,12 +181,8 @@ dialog::backdrop{background:#0008}
 
 <script>
 const $ = s => document.querySelector(s);
-const DEF = {
-  openai: 'https://api.openai.com/v1',
-  responses: 'https://api.openai.com/v1',
-  anthropic: 'https://api.anthropic.com',
-};
-// [kode, nama tampil, nama untuk prompt, kode whisper]
+const DEF_OPENAI = 'https://api.openai.com/v1';
+const DEF_ANT = 'https://api.anthropic.com';
 const LANGS = [
   ['auto','Otomatis (ikuti bahasa pesanku)',null,'auto'],
   ['id','Bahasa Indonesia','Indonesian','id'],['en','English','English','en'],
@@ -206,28 +201,53 @@ const REGIONS = [
   ['IT','Italia'],['RU','Rusia'],['US','Amerika Serikat'],['CA','Kanada'],['BR','Brasil'],
   ['MX','Meksiko'],['AU','Australia'],
 ];
-const MODELS = {
+const WMODELS = {
   tiny: { url: 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny-q5_1.bin', mb: 31 },
   base: { url: 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin', mb: 57 },
 };
+const SPARK = cls => `<svg class="spark ${cls}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8z"/></svg>`;
+const ICO_COPY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+const ICO_EXP = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const ICO_RETRY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const store = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
-const models = c => c.models.split(/[,\n]/).map(s => s.trim()).filter(Boolean);
+function hostOf(u) { try { return new URL(u).hostname; } catch { return 'Koneksi'; } }
 
-let conns = load('conns', []);
+// migrasi format koneksi lama (models berupa string, type responses)
+function migrate(list) {
+  return (Array.isArray(list) ? list : []).map(c => ({
+    id: c.id || uid(),
+    name: c.name || hostOf(c.baseUrl),
+    baseUrl: c.baseUrl || DEF_OPENAI,
+    key: c.key || '',
+    type: c.type === 'anthropic' ? 'anthropic' : 'openai',
+    models: Array.isArray(c.models) ? c.models
+      : String(c.models || '').split(/[,\n]/).map(s => s.trim()).filter(Boolean),
+  }));
+}
+
+let conns = migrate(load('conns', []));
 let chats = load('chats', []);
 let sel = load('sel', '');
 let settings = Object.assign({ lang: 'id', region: 'ID', vmodel: 'tiny' }, load('settings', {}));
-let cur = null, busy = false, ctl = null, fetched = [];
+let cur = null, busy = false, ctl = null, editIdx = -1, live = null, pend = false;
 const exp = new Set();
 
 function selection() {
-  const [cid, m] = sel.split('|');
-  let c = conns.find(x => x.id === cid);
-  if (c && models(c).includes(m)) return { c, m };
-  c = conns.find(x => models(x).length);
-  return c ? { c, m: models(c)[0] } : null;
+  const k = sel.indexOf('|');
+  const cid = k < 0 ? '' : sel.slice(0, k), m = k < 0 ? '' : sel.slice(k + 1);
+  const c = conns.find(x => x.id === cid);
+  if (c && c.models.includes(m)) return { c, m };
+  const f = conns.find(x => x.models.length);
+  return f ? { c: f, m: f.models[0] } : null;
+}
+
+// Claude pakai /v1/messages; model Codex pakai /responses; sisanya chat/completions
+function connType(c, m) {
+  if (c.type === 'anthropic') return 'anthropic';
+  return /codex/i.test(m) ? 'responses' : 'openai';
 }
 
 function sysPrompt() {
@@ -239,7 +259,7 @@ function sysPrompt() {
   return p.join(' ');
 }
 
-/* ---------- render ---------- */
+/* ---------- render markdown & kode ---------- */
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const inline = s => esc(s)
   .replace(/`([^`\n]+)`/g, '<code>$1</code>')
@@ -266,12 +286,12 @@ function toLines(code, lang, hl) {
   return html == null ? code.split('\n').map(esc) : splitHtml(html);
 }
 
-const ICO_COPY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
-const ICO_EXP = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-
 async function copyText(t, btn) {
   try { await navigator.clipboard.writeText(t); }
-  catch { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+  }
   const o = btn.innerHTML; btn.textContent = '✓'; setTimeout(() => btn.innerHTML = o, 1400);
 }
 
@@ -282,7 +302,7 @@ function codeBlock(lang, code, key, hl, full) {
   const head = document.createElement('div');
   head.className = 'ch';
   const b = document.createElement('b'); b.textContent = lang || 'code';
-  const bc = document.createElement('button'); bc.innerHTML = ICO_COPY; bc.setAttribute('aria-label', 'Salin');
+  const bc = document.createElement('button'); bc.innerHTML = ICO_COPY; bc.setAttribute('aria-label', 'Salin kode');
   bc.onclick = () => copyText(code, bc);
   const bx = document.createElement('button');
   if (full) { bx.textContent = '✕'; bx.onclick = () => $('#cdlg').close(); }
@@ -324,20 +344,110 @@ function renderMsgTo(el, text, key, hl) {
       el.appendChild(codeBlock(lang, code, key + ':' + i, hl, false));
     } else if (p.trim()) {
       const d = document.createElement('div');
+      d.className = 'ap';
       d.innerHTML = inline(p.trim());
       el.appendChild(d);
     }
   });
 }
 
+// isi satu balasan asisten: blok berpikir + jawaban / animasi berpikir
+function renderAssistant(el, m, key, streaming) {
+  el.innerHTML = '';
+  if (m.th) {
+    const det = document.createElement('details');
+    det.className = 'th';
+    det.open = m.tOpen ?? (streaming && !m.t);
+    det.addEventListener('toggle', () => { m.tOpen = det.open; });
+    const sum = document.createElement('summary');
+    sum.innerHTML = streaming && !m.t
+      ? SPARK('pulse') + '<span class="shim">Sedang berpikir…</span>'
+      : '<span>Proses berpikir</span>';
+    const tb = document.createElement('div');
+    tb.className = 'tb';
+    tb.textContent = m.th;
+    det.append(sum, tb);
+    el.appendChild(det);
+  }
+  if (!m.t) {
+    if (streaming && !m.th) {
+      el.insertAdjacentHTML('beforeend',
+        '<div class="think">' + SPARK('spin') + '<span class="shim">Sedang berpikir…</span></div>');
+    }
+    return;
+  }
+  const box = document.createElement('div');
+  renderMsgTo(box, m.t, key, !streaming);
+  el.appendChild(box);
+}
+
+function actsBar(i) {
+  const bar = document.createElement('div');
+  bar.className = 'acts';
+  const bc = document.createElement('button');
+  bc.innerHTML = ICO_COPY; bc.title = 'Salin jawaban'; bc.setAttribute('aria-label', 'Salin jawaban');
+  bc.onclick = () => copyText(cur.m[i].t, bc);
+  const br = document.createElement('button');
+  br.innerHTML = ICO_RETRY; br.title = 'Coba lagi'; br.setAttribute('aria-label', 'Coba lagi');
+  br.onclick = () => retry(i);
+  bar.append(bc, br);
+  return bar;
+}
+
+// tekan lama pada pesan user untuk edit
+function bindLong(d, i) {
+  let t = null, sx = 0, sy = 0;
+  const cancel = () => { clearTimeout(t); t = null; };
+  d.addEventListener('pointerdown', e => {
+    if (busy) return;
+    sx = e.clientX; sy = e.clientY;
+    t = setTimeout(() => {
+      t = null;
+      if (navigator.vibrate) navigator.vibrate(15);
+      editIdx = i; renderMsgs();
+    }, 500);
+  });
+  d.addEventListener('pointermove', e => {
+    if (t && (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8)) cancel();
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => d.addEventListener(ev, cancel));
+  d.addEventListener('contextmenu', e => e.preventDefault());
+}
+
+function editBox(i) {
+  const box = document.createElement('div');
+  box.className = 'ed';
+  const ta = document.createElement('textarea');
+  ta.value = cur.m[i].t; ta.rows = 2;
+  const row = document.createElement('div');
+  row.className = 'row';
+  const cb = document.createElement('button');
+  cb.textContent = 'Batal';
+  cb.onclick = () => { editIdx = -1; renderMsgs(); };
+  const ok = document.createElement('button');
+  ok.className = 'pri'; ok.textContent = 'Kirim ulang';
+  ok.onclick = () => {
+    const t = ta.value.trim();
+    if (!t) return;
+    editIdx = -1;
+    cur.m[i].t = t;
+    regen(i);
+  };
+  row.append(cb, ok);
+  box.append(ta, row);
+  setTimeout(() => { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }, 0);
+  return box;
+}
+
 function renderModels() {
   const s = selection(), el = $('#model');
   el.innerHTML = '';
-  if (!conns.length) { el.add(new Option('Belum ada koneksi', '')); return; }
-  conns.forEach(c => {
+  const withModels = conns.filter(c => c.models.length);
+  if (!withModels.length) { el.add(new Option('Belum ada model', '')); return; }
+  withModels.forEach(c => {
     const g = document.createElement('optgroup');
     g.label = c.name;
-    models(c).forEach(m => g.appendChild(new Option(m, c.id + '|' + m)));
+    c.models.forEach(m => g.appendChild(new Option(m, c.id + '|' + m)));
     el.appendChild(g);
   });
   if (s) el.value = s.c.id + '|' + s.m;
@@ -361,7 +471,7 @@ function renderList() {
       renderAll();
     };
     b.append(s, x);
-    b.onclick = () => { cur = c; document.body.classList.remove('open'); renderAll(); };
+    b.onclick = () => { cur = c; editIdx = -1; document.body.classList.remove('open'); renderAll(); };
     el.appendChild(b);
   });
 }
@@ -371,30 +481,37 @@ function renderMsgs() {
   el.innerHTML = '';
   if (!cur || !cur.m.length) {
     el.innerHTML = '<div class="hi">Halo,<br>mau bahas apa?' +
-      (conns.length ? '' : '<small>Buka menu → Koneksi API untuk memasukkan API key (sk-…).</small>') + '</div>';
+      (conns.length ? '' : '<small>Buka menu → API &amp; model untuk memasukkan API key dan URL.</small>') + '</div>';
     return;
   }
   cur.m.forEach((m, i) => {
-    const d = document.createElement('div');
-    if (m.r === 'user') { d.className = 'u'; d.textContent = m.t; }
-    else { d.className = 'a'; renderMsgTo(d, m.t || '…', cur.id + ':' + i, !busy); }
-    el.appendChild(d);
+    if (m.r === 'user') {
+      if (editIdx === i) { el.appendChild(editBox(i)); return; }
+      const d = document.createElement('div');
+      d.className = 'u';
+      d.textContent = m.t;
+      bindLong(d, i);
+      el.appendChild(d);
+    } else {
+      const w = document.createElement('div');
+      w.className = 'a';
+      const streaming = busy && live && live.reply === m && live.chat === cur;
+      renderAssistant(w, m, cur.id + ':' + i, streaming);
+      if (!streaming && m.t) w.appendChild(actsBar(i));
+      el.appendChild(w);
+    }
   });
   el.scrollTop = el.scrollHeight;
 }
 
-let pend = false;
 function paintLast() {
   if (pend) return;
   pend = true;
   requestAnimationFrame(() => {
     pend = false;
-    if (!cur) return;
-    const el = $('#msgs'), last = el.lastElementChild;
-    if (last && last.classList.contains('a')) {
-      const i = cur.m.length - 1;
-      renderMsgTo(last, cur.m[i].t || '…', cur.id + ':' + i, false);
-    }
+    if (!live || !cur || live.chat !== cur) return;
+    const el = $('#msgs'), w = el.lastElementChild;
+    if (w && w.className === 'a') renderAssistant(w, live.reply, cur.id + ':' + (cur.m.length - 1), true);
     if (el.scrollHeight - el.scrollTop - el.clientHeight < 160) el.scrollTop = el.scrollHeight;
   });
 }
@@ -406,28 +523,33 @@ function renderAll() {
 const showErr = t => { $('#err').textContent = t || ''; };
 const setVS = t => { $('#vs').textContent = t || ''; };
 
-/* ---------- chat ---------- */
-function delta(type, j) {
-  if (type === 'anthropic') return j.type === 'content_block_delta' ? (j.delta?.text || '') : '';
-  if (type === 'responses') return j.type === 'response.output_text.delta' ? (j.delta || '') : '';
-  return j.choices?.[0]?.delta?.content || '';
+/* ---------- kirim, edit, coba lagi ---------- */
+function parseDelta(kind, j) {
+  if (kind === 'anthropic') return { t: j.type === 'content_block_delta' ? (j.delta?.text || '') : '', th: '' };
+  if (kind === 'responses') {
+    if (j.type === 'response.output_text.delta') return { t: j.delta || '', th: '' };
+    if (j.type === 'response.reasoning_summary_text.delta') return { t: '', th: j.delta || '' };
+    return { t: '', th: '' };
+  }
+  const d = j.choices?.[0]?.delta || {};
+  return { t: d.content || '', th: d.reasoning_content || d.reasoning || '' };
 }
 
-async function send(text) {
+async function run() {
   const s = selection();
-  if (!s) { showErr('Tambah koneksi API dulu (menu → Koneksi API).'); return; }
-  if (!cur) { cur = { id: uid(), title: text.slice(0, 40), m: [] }; chats.unshift(cur); }
-  cur.m.push({ r: 'user', t: text });
-  const reply = { r: 'assistant', t: '' };
-  cur.m.push(reply);
+  if (!s) { showErr('Tambah API key dan URL dulu (menu → API & model).'); return; }
+  const chat = cur, reply = { r: 'assistant', t: '', th: '' };
+  chat.m.push(reply);
+  live = { chat, reply };
   busy = true; ctl = new AbortController(); showErr(''); renderAll();
-  const hist = cur.m.slice(0, -1).map(x => ({ role: x.r, content: x.t }));
+  const kind = connType(s.c, s.m);
+  const hist = chat.m.slice(0, -1).map(x => ({ role: x.r, content: x.t }));
   try {
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        type: s.c.type, baseUrl: s.c.baseUrl, key: s.c.key, model: s.m,
+        type: kind, baseUrl: s.c.baseUrl, key: s.c.key, model: s.m,
         messages: hist, system: sysPrompt(),
       }),
       signal: ctl.signal,
@@ -444,20 +566,44 @@ async function send(text) {
       for (const ln of lines) {
         if (!ln.startsWith('data:')) continue;
         const d = ln.slice(5).trim();
-        if (d === '[DONE]') continue;
-        try {
-          const t = delta(s.c.type, JSON.parse(d));
-          if (t) { reply.t += t; paintLast(); }
-        } catch {}
+        if (!d || d === '[DONE]') continue;
+        let p;
+        try { p = parseDelta(kind, JSON.parse(d)); } catch { continue; }
+        if (p.th) reply.th += p.th;
+        if (p.t) reply.t += p.t;
+        if (p.t || p.th) paintLast();
       }
     }
   } catch (e) {
     if (e.name !== 'AbortError') showErr(e.message);
-    if (!reply.t) cur.m.pop();
+  } finally {
+    if (!reply.t && !reply.th) {
+      const i = chat.m.indexOf(reply);
+      if (i >= 0) chat.m.splice(i, 1);
+    }
+    busy = false; ctl = null; live = null;
+    store('chats', chats.slice(0, 50));
+    renderAll();
   }
-  busy = false; ctl = null;
-  store('chats', chats.slice(0, 50));
-  renderAll();
+}
+
+function send(text) {
+  if (busy) return;
+  if (!cur) { cur = { id: uid(), title: text.slice(0, 40), m: [] }; chats.unshift(cur); }
+  cur.m.push({ r: 'user', t: text });
+  run();
+}
+// i = indeks pesan user yang sudah final; hapus jawaban setelahnya lalu generate ulang
+function regen(i) {
+  if (busy) return;
+  cur.m.length = i + 1;
+  run();
+}
+// k = indeks jawaban asisten; pesan user tepat sebelumnya dipakai ulang
+function retry(k) {
+  if (busy || k < 1) return;
+  cur.m.length = k;
+  run();
 }
 
 /* ---------- events ---------- */
@@ -467,6 +613,7 @@ $('#form').onsubmit = e => {
   const t = $('#inp').value.trim();
   if (!t) return;
   $('#inp').value = ''; $('#inp').style.height = 'auto';
+  editIdx = -1;
   send(t);
 };
 $('#inp').addEventListener('input', e => {
@@ -479,13 +626,13 @@ $('#inp').addEventListener('keydown', e => {
   }
 });
 $('#model').onchange = e => { sel = e.target.value; store('sel', sel); };
-const newChat = () => { cur = null; showErr(''); document.body.classList.remove('open'); renderAll(); };
+const newChat = () => { cur = null; editIdx = -1; showErr(''); document.body.classList.remove('open'); renderAll(); };
 $('#new').onclick = newChat;
 $('#new2').onclick = newChat;
 $('#menu').onclick = () => document.body.classList.add('open');
 $('#scrim').onclick = () => document.body.classList.remove('open');
 
-/* ---------- pengaturan bahasa & region ---------- */
+/* ---------- bahasa & region ---------- */
 LANGS.forEach(l => $('#sl').add(new Option(l[1], l[0])));
 REGIONS.forEach(r => $('#sr').add(new Option(r[1], r[0])));
 function syncSettingsUI() { $('#sl').value = settings.lang; $('#sr').value = settings.region; $('#sv').value = settings.vmodel; }
@@ -494,126 +641,94 @@ $('#sc').onclick = () => $('#sdlg').close();
 ['sl', 'sr', 'sv'].forEach(id => $('#' + id).onchange = () => {
   settings = { lang: $('#sl').value, region: $('#sr').value, vmodel: $('#sv').value };
   store('settings', settings);
-  tr = null; trLoading = null; // model suara bisa berganti
+  tr = null; trLoading = null;
 });
 
-/* ---------- koneksi ---------- */
-function renderConns() {
+/* ---------- API & model ---------- */
+function apiMsg(t) { $('#cs').textContent = t || ''; }
+
+async function fetchModels(c) {
+  const r = await fetch('/api/models', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type: c.type, baseUrl: c.baseUrl, key: c.key }),
+  });
+  const txt = await r.text();
+  if (!r.ok) throw new Error('HTTP ' + r.status + ': ' + txt.slice(0, 200));
+  const j = JSON.parse(txt);
+  const arr = Array.isArray(j) ? j : (j.data || j.models || []);
+  return [...new Set(arr.map(x => typeof x === 'string' ? x : (x.id || x.name)).filter(Boolean))].sort();
+}
+
+function renderConnList() {
   const el = $('#clist');
   el.innerHTML = '';
+  if (!conns.length) { el.innerHTML = '<p class="hint">Belum ada koneksi.</p>'; return; }
   conns.forEach(c => {
     const r = document.createElement('div');
     r.className = 'cr';
     const d = document.createElement('div');
-    const n = document.createElement('b'); n.textContent = c.name;
-    const sm = document.createElement('small'); sm.textContent = c.type + ' · ' + models(c).length + ' model';
-    d.append(n, sm);
-    const ed = document.createElement('button'); ed.textContent = '✎';
-    ed.onclick = () => fillForm(c);
-    const del = document.createElement('button'); del.textContent = '🗑';
-    del.onclick = () => {
-      conns = conns.filter(k => k.id !== c.id);
-      store('conns', conns); renderConns(); renderAll();
+    const b = document.createElement('b'); b.textContent = c.name;
+    const sm = document.createElement('small');
+    sm.textContent = (c.type === 'anthropic' ? 'Claude' : 'OpenAI-compatible') + ' · ' + c.models.length + ' model';
+    d.append(b, sm);
+    const rf = document.createElement('button'); rf.textContent = '🔄';
+    rf.onclick = async () => {
+      apiMsg('Memperbarui model…');
+      try {
+        c.models = await fetchModels(c);
+        store('conns', conns); renderAll(); renderConnList();
+        apiMsg(c.models.length + ' model diperbarui.');
+      } catch (e) { apiMsg('Gagal: ' + e.message); }
     };
-    r.append(d, ed, del);
+    const dl = document.createElement('button'); dl.textContent = '🗑';
+    dl.onclick = () => {
+      conns = conns.filter(k => k !== c);
+      store('conns', conns); renderAll(); renderConnList();
+    };
+    r.append(d, rf, dl);
     el.appendChild(r);
   });
 }
-function fillForm(c) {
-  c = c || { id: '', name: '', type: 'openai', baseUrl: DEF.openai, key: '', models: '' };
-  $('#cid').value = c.id; $('#cn').value = c.name; $('#ct').value = c.type;
-  $('#cu').value = c.baseUrl; $('#ck').value = c.key; $('#cm').value = c.models;
-  fetched = [];
-  $('#pickbox').style.display = 'none';
-  $('#cq').value = '';
-  $('#cs').textContent = '';
-}
-$('#cfg').onclick = () => {
-  document.body.classList.remove('open');
-  renderConns(); fillForm(); $('#dlg').showModal();
-};
-$('#cc').onclick = () => $('#dlg').close();
-$('#ct').onchange = e => {
-  const u = $('#cu').value.trim();
-  if (!u || Object.values(DEF).includes(u)) $('#cu').value = DEF[e.target.value];
-};
-$('#cf').onsubmit = e => {
-  e.preventDefault();
-  const c = {
-    id: $('#cid').value || uid(),
-    name: $('#cn').value.trim() || 'Koneksi',
-    type: $('#ct').value,
-    baseUrl: $('#cu').value.trim(),
-    key: $('#ck').value.trim(),
-    models: $('#cm').value,
-  };
-  const i = conns.findIndex(k => k.id === c.id);
-  if (i >= 0) conns[i] = c; else conns.push(c);
-  store('conns', conns);
-  renderConns(); fillForm(); renderAll();
-};
 
-/* ---------- ambil & pilih model ---------- */
-const curSet = () => new Set($('#cm').value.split(/[,\n]/).map(s => s.trim()).filter(Boolean));
-function renderPick() {
-  const q = $('#cq').value.toLowerCase().trim(), set = curSet(), el = $('#cp');
-  el.innerHTML = '';
-  const shown = fetched.filter(m => m.toLowerCase().includes(q));
-  shown.slice(0, 300).forEach(m => {
-    const l = document.createElement('label');
-    l.className = 'pk';
-    const c = document.createElement('input');
-    c.type = 'checkbox';
-    c.checked = set.has(m);
-    c.onchange = () => {
-      const s = curSet();
-      c.checked ? s.add(m) : s.delete(m);
-      $('#cm').value = [...s].join(', ');
-    };
-    const sp = document.createElement('span');
-    sp.textContent = m;
-    l.append(c, sp);
-    el.appendChild(l);
-  });
-  $('#cs').textContent = fetched.length + ' model ditemukan' +
-    (q ? ', ' + shown.length + ' cocok dengan pencarian' : '') + '. Centang untuk memilih.';
-}
-$('#cq').oninput = renderPick;
-$('#cl').onclick = async () => {
-  const u = $('#cu').value.trim(), k = $('#ck').value.trim(), t = $('#ct').value;
-  if (!u || !k) { $('#cs').textContent = 'Isi Base URL dan API key dulu.'; return; }
-  $('#cs').textContent = 'Mengambil daftar model…';
+$('#api').onclick = () => {
+  document.body.classList.remove('open');
+  renderConnList(); apiMsg(''); $('#adlg').showModal();
+};
+$('#cc').onclick = () => $('#adlg').close();
+$('#cok').onclick = async () => {
+  const baseUrl = $('#cu').value.trim().replace(/\/+$/, '');
+  const key = $('#ck').value.trim();
+  if (!key) { apiMsg('Isi API key dulu.'); return; }
+  const isAnt = /anthropic/i.test(baseUrl) || key.startsWith('sk-ant-');
+  let url = baseUrl || (isAnt ? DEF_ANT : DEF_OPENAI);
+  try { new URL(url); } catch { apiMsg('URL tidak valid.'); return; }
+  const c = { id: uid(), name: hostOf(url), baseUrl: url, key, type: isAnt ? 'anthropic' : 'openai', models: [] };
+  apiMsg('Mengambil daftar model…');
   try {
-    const r = await fetch('/api/models', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: t, baseUrl: u, key: k }),
-    });
-    const txt = await r.text();
-    if (!r.ok) throw new Error('HTTP ' + r.status + ': ' + txt.slice(0, 200));
-    const j = JSON.parse(txt);
-    const arr = Array.isArray(j) ? j : (j.data || j.models || []);
-    fetched = [...new Set(arr.map(x => typeof x === 'string' ? x : (x.id || x.name)).filter(Boolean))].sort();
-    if (!fetched.length) { $('#cs').textContent = 'Penyedia tidak mengembalikan daftar model. Ketik ID model manual.'; return; }
-    $('#pickbox').style.display = 'flex';
-    renderPick();
-  } catch (e) {
-    $('#cs').textContent = 'Gagal: ' + e.message;
-  }
+    c.models = await fetchModels(c);
+    if (!c.models.length) throw new Error('penyedia tidak mengembalikan model');
+  } catch (e) { apiMsg('Gagal: ' + e.message); return; }
+  conns.push(c);
+  store('conns', conns);
+  $('#cu').value = ''; $('#ck').value = '';
+  if (!selection() || !selection().c) sel = '';
+  apiMsg(c.models.length + ' model dimuat dari ' + c.name + '.');
+  renderAll(); renderConnList();
 };
 
 /* ---------- suara ke teks (whisper.cpp via WebAssembly) ---------- */
 let tr = null, trLoading = null, rec = null, vbusy = false;
 
 async function getModelUrl() {
-  const m = MODELS[settings.vmodel] || MODELS.tiny;
+  const m = WMODELS[settings.vmodel] || WMODELS.tiny;
   let cache = null;
   try { cache = await caches.open('whisper-models'); } catch {}
   let res = cache && await cache.match(m.url);
   if (!res) {
     setVS('Mengunduh model suara (±' + m.mb + ' MB), cukup sekali…');
     res = await fetch(m.url);
-    if (!res.ok) throw new Error('Gagal unduh model: HTTP ' + res.status);
+    if (!res.ok) throw new Error('gagal unduh model: HTTP ' + res.status);
     if (cache) { try { await cache.put(m.url, res.clone()); } catch {} }
   }
   return URL.createObjectURL(await res.blob());
@@ -624,15 +739,15 @@ async function getTranscriber() {
   if (!trLoading) {
     trLoading = (async () => {
       setVS('Memuat whisper.cpp…');
-      const [a, b] = await Promise.all([
-        import('https://esm.sh/@transcribe/transcriber'),
-        import('https://esm.sh/@transcribe/shout'),
+      const [{ FileTranscriber }, sh] = await Promise.all([
+        import('https://esm.sh/@transcribe/transcriber@3.0.1'),
+        import('/whisper/shout.wasm.js'),
       ]);
       const model = await getModelUrl();
       setVS('Menyiapkan whisper…');
-      const t = new a.FileTranscriber({ createModule: b.default, model });
+      const t = new FileTranscriber({ createModule: sh.default, model, workerPath: '/whisper' });
       await t.init();
-      tr = t;
+      tr = t; setVS('');
       return t;
     })();
   }
@@ -649,7 +764,7 @@ async function transcribeBlob(blob) {
     const r = await t.transcribe(new File([blob], 'rec.' + ext, { type: blob.type }), { lang });
     const text = (r.transcription || []).map(s => s.text).join(' ')
       .replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
-    if (!text) { showErr('Suara tidak terdeteksi, coba lagi.'); }
+    if (!text) showErr('Suara tidak terdeteksi, coba lagi.');
     else {
       const inp = $('#inp');
       inp.value = (inp.value ? inp.value.trim() + ' ' : '') + text;
@@ -658,7 +773,7 @@ async function transcribeBlob(blob) {
     }
   } catch (e) {
     showErr('Suara gagal: ' + (e.message || e) +
-      (window.crossOriginIsolated ? '' : ' (header COOP/COEP belum aktif — pastikan vercel.json sudah ter-deploy)'));
+      (window.crossOriginIsolated ? '' : ' (header COOP/COEP belum aktif, pastikan vercel.json sudah ter-deploy)'));
   }
   setVS('');
 }
@@ -678,8 +793,7 @@ function vizLoop() {
   while (rec.levels.length > cols) rec.levels.shift();
   g.clearRect(0, 0, w, h);
   const step = 6, maxN = Math.max(1, Math.floor(h / step / 2) - 1);
-  const col = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim() || '#C96442';
-  g.fillStyle = col;
+  g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim() || '#C96442';
   rec.levels.forEach((lv, i) => {
     const x = w - (rec.levels.length - i) * gap + gap / 2;
     const n = Math.round(lv * maxN);
@@ -693,7 +807,7 @@ function vizLoop() {
 }
 
 async function micStart() {
-  if (vbusy || rec) return;
+  if (vbusy || rec || busy) return;
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
     showErr('Browser ini tidak mendukung perekaman suara (butuh HTTPS).'); return;
   }
@@ -710,8 +824,7 @@ async function micStart() {
   mr.start();
   document.body.classList.add('rec');
   vizLoop();
-  // pemanasan: unduh & siapkan whisper selagi merekam
-  getTranscriber().catch(() => {});
+  getTranscriber().catch(() => {}); // pemanasan selagi merekam
 }
 
 function micStop(keep) {
@@ -736,6 +849,7 @@ $('#mic').onclick = micStart;
 $('#rc').onclick = () => micStop(false);
 $('#rk').onclick = () => micStop(true);
 
+window.addEventListener('load', () => renderMsgs());
 renderAll();
 </script>
 </body>
