@@ -33,7 +33,7 @@ header button{font-size:22px;width:44px;height:44px;border-radius:50%}
 .a :not(pre)>code{background:var(--sv);padding:1px 5px;border-radius:5px}
 .hi{margin:auto;font:400 34px/1.25 Georgia,serif;padding:24px;text-align:left}
 .hi small{display:block;font:15px system-ui;color:var(--mu);margin-top:12px}
-#err{color:var(--er);font-size:13px;padding:0 20px;cursor:pointer}
+#err{color:var(--er);font-size:13px;padding:0 20px;cursor:pointer;word-break:break-word}
 #form{display:flex;align-items:flex-end;gap:6px;background:var(--sf);border-radius:28px;margin:10px auto 14px;padding:6px 8px 6px 18px;box-shadow:0 2px 10px #0002;width:calc(100% - 24px);max-width:736px}
 #inp{flex:1;border:0;outline:0;background:none;resize:none;max-height:160px;padding:9px 0}
 #send{width:40px;height:40px;border-radius:50%;background:var(--ac);color:#fff;font-size:20px;flex:none}
@@ -48,6 +48,11 @@ dialog::backdrop{background:#0008}
 .row{display:flex;gap:8px;justify-content:flex-end}
 .row button{padding:10px 18px;border-radius:12px;background:var(--sv)}
 .row .pri{background:var(--ac);color:#fff}
+.ghost{padding:10px;border-radius:10px;background:var(--sv);width:100%}
+#pickbox{display:none;flex-direction:column;gap:6px}
+#cp{max-height:220px;overflow:auto;background:var(--sf);border-radius:10px;padding:4px 8px}
+.pk{display:flex;gap:10px;align-items:center;padding:7px 2px;font-size:14px;word-break:break-all}
+.pk input{width:auto;flex:none}
 @media(max-width:760px){
  aside{position:fixed;inset:0 auto 0 0;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px #0005}
  body.open aside{transform:none}
@@ -84,17 +89,22 @@ dialog::backdrop{background:#0008}
     <div id="clist"></div>
     <form id="cf" style="display:flex;flex-direction:column;gap:8px">
       <input id="cid" type="hidden">
-      <input id="cn" placeholder="Nama (mis. Claude)">
+      <input id="cn" placeholder="Nama (mis. Qwen)">
       <select id="ct">
         <option value="openai">OpenAI-compatible (OpenAI, Qwen, dll)</option>
         <option value="responses">OpenAI Responses (Codex)</option>
         <option value="anthropic">Anthropic (Claude)</option>
       </select>
-      <input id="cu" placeholder="Base URL">
+      <input id="cu" placeholder="Base URL (mis. https://.../v1)">
       <input id="ck" type="password" placeholder="API key sk-…" autocomplete="off">
-      <textarea id="cm" rows="2" placeholder="Model, pisah koma (mis. claude-opus-5-5, claude-sonnet-5-5)"></textarea>
-      <p class="hint">Qwen: tipe OpenAI-compatible + URL https://dashscope-intl.aliyuncs.com/compatible-mode/v1.
-      Model Codex biasanya lewat tipe Responses. Key disimpan di browser ini saja.</p>
+      <button type="button" class="ghost" id="cl">🔍 Ambil daftar model</button>
+      <div id="pickbox">
+        <input id="cq" placeholder="Cari model…">
+        <div id="cp"></div>
+      </div>
+      <p class="hint" id="cs"></p>
+      <textarea id="cm" rows="2" placeholder="Model terpilih (pisah koma) — bisa juga diketik manual"></textarea>
+      <p class="hint">Gunakan ID model persis seperti di daftar, bukan nama tampilan. Key disimpan di browser ini saja.</p>
       <div class="row">
         <button type="button" id="cc">Tutup</button>
         <button class="pri" type="submit">Simpan</button>
@@ -118,7 +128,7 @@ const models = c => c.models.split(/[,\n]/).map(s => s.trim()).filter(Boolean);
 let conns = load('conns', []);
 let chats = load('chats', []);
 let sel = load('sel', '');
-let cur = null, busy = false, ctl = null;
+let cur = null, busy = false, ctl = null, fetched = [];
 
 function selection() {
   const [cid, m] = sel.split('|');
@@ -145,10 +155,7 @@ function fmt(t) {
 function renderModels() {
   const s = selection(), el = $('#model');
   el.innerHTML = '';
-  if (!conns.length) {
-    el.add(new Option('Belum ada koneksi', ''));
-    return;
-  }
+  if (!conns.length) { el.add(new Option('Belum ada koneksi', '')); return; }
   conns.forEach(c => {
     const g = document.createElement('optgroup');
     g.label = c.name;
@@ -312,6 +319,10 @@ function fillForm(c) {
   c = c || { id: '', name: '', type: 'openai', baseUrl: DEF.openai, key: '', models: '' };
   $('#cid').value = c.id; $('#cn').value = c.name; $('#ct').value = c.type;
   $('#cu').value = c.baseUrl; $('#ck').value = c.key; $('#cm').value = c.models;
+  fetched = [];
+  $('#pickbox').style.display = 'none';
+  $('#cq').value = '';
+  $('#cs').textContent = '';
 }
 $('#cfg').onclick = () => {
   document.body.classList.remove('open');
@@ -336,6 +347,57 @@ $('#cf').onsubmit = e => {
   if (i >= 0) conns[i] = c; else conns.push(c);
   store('conns', conns);
   renderConns(); fillForm(); renderAll();
+};
+
+/* ---------- ambil & pilih model ---------- */
+const curSet = () => new Set($('#cm').value.split(/[,\n]/).map(s => s.trim()).filter(Boolean));
+
+function renderPick() {
+  const q = $('#cq').value.toLowerCase().trim(), set = curSet(), el = $('#cp');
+  el.innerHTML = '';
+  const shown = fetched.filter(m => m.toLowerCase().includes(q));
+  shown.slice(0, 300).forEach(m => {
+    const l = document.createElement('label');
+    l.className = 'pk';
+    const c = document.createElement('input');
+    c.type = 'checkbox';
+    c.checked = set.has(m);
+    c.onchange = () => {
+      const s = curSet();
+      c.checked ? s.add(m) : s.delete(m);
+      $('#cm').value = [...s].join(', ');
+    };
+    const sp = document.createElement('span');
+    sp.textContent = m;
+    l.append(c, sp);
+    el.appendChild(l);
+  });
+  $('#cs').textContent = fetched.length + ' model ditemukan' +
+    (q ? ', ' + shown.length + ' cocok dengan pencarian' : '') + '. Centang untuk memilih.';
+}
+
+$('#cq').oninput = renderPick;
+$('#cl').onclick = async () => {
+  const u = $('#cu').value.trim(), k = $('#ck').value.trim(), t = $('#ct').value;
+  if (!u || !k) { $('#cs').textContent = 'Isi Base URL dan API key dulu.'; return; }
+  $('#cs').textContent = 'Mengambil daftar model…';
+  try {
+    const r = await fetch('/api/models', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: t, baseUrl: u, key: k }),
+    });
+    const txt = await r.text();
+    if (!r.ok) throw new Error('HTTP ' + r.status + ': ' + txt.slice(0, 200));
+    const j = JSON.parse(txt);
+    const arr = Array.isArray(j) ? j : (j.data || j.models || []);
+    fetched = [...new Set(arr.map(x => typeof x === 'string' ? x : (x.id || x.name)).filter(Boolean))].sort();
+    if (!fetched.length) { $('#cs').textContent = 'Penyedia tidak mengembalikan daftar model. Ketik ID model manual.'; return; }
+    $('#pickbox').style.display = 'flex';
+    renderPick();
+  } catch (e) {
+    $('#cs').textContent = 'Gagal: ' + e.message;
+  }
 };
 
 renderAll();
