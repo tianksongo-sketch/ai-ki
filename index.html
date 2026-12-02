@@ -277,7 +277,7 @@ let chats = load('chats', []);
 let sel = load('sel', '');
 let settings = Object.assign({ lang: 'id', region: 'ID', vmodel: 'tiny' }, load('settings', {}));
 let cur = null, busy = false, ctl = null, editIdx = -1, live = null, pend = false;
-let pendAtt = [], staging = 0, jszipP = null;
+let pendAtt = [], staging = 0;
 const exp = new Set();
 
 function selection() {
@@ -435,7 +435,7 @@ function pageFrom(lang, code, blocks) {
   let html = lang === 'html' ? code
     : '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body></body></html>';
   if (css && !/<style[\s>]/i.test(html)) html = inject(html, '</head>', '<style>\n' + css + '\n</style>', true);
-  if (js && !/<script[\s>]/i.test(html)) html = inject(html, '</body>', '<script>\n' + js + '\n</script>', false);
+  if (js && !/<script[\s>]/i.test(html)) html = inject(html, '</body>', '<script>\n' + js + '\n<\/script>', false);
   return html;
 }
 // tab baru tetap dibungkus iframe terkunci: kode tidak bisa membaca localStorage (API key) situs ini
@@ -1221,4 +1221,4 @@ window.addEventListener('load', () => renderMsgs());
 renderAll();
 </script>
 </body>
-    </html>
+</html>
