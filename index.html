@@ -28,11 +28,19 @@ header button{font-size:22px;width:44px;height:44px;border-radius:50%;flex:none}
 #menu{display:none}
 #model{flex:1;min-width:0;background:var(--sv);border:0;border-radius:20px;padding:9px 14px;text-overflow:ellipsis}
 #msgs{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:18px;max-width:760px;width:100%;margin:0 auto}
-.u{align-self:flex-end;background:var(--sv);padding:12px 16px;border-radius:20px;max-width:85%;white-space:pre-wrap;word-break:break-word;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.uwrap{align-self:flex-end;max-width:85%;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.u{background:var(--sv);padding:12px 16px;border-radius:20px;max-width:100%;white-space:pre-wrap;word-break:break-word;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .a{word-break:break-word}
 .ap{white-space:pre-wrap}
 .a code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
 .a :not(pre)>code{background:var(--sv);padding:1px 5px;border-radius:5px}
+.aimg{display:block;max-width:min(100%,320px);border-radius:14px;margin:6px 0}
+.uwrap .aimg{margin:0}
+.dlk{display:inline-block;font-size:13px;color:var(--mu);text-decoration:underline;margin:0 0 6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--sv);border-radius:12px;padding:6px 8px 6px 10px;font-size:14px;max-width:100%}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.chip button{color:var(--mu);width:22px;height:22px;flex:none}
+#attbar{display:none;gap:6px;flex-wrap:wrap;width:calc(100% - 24px);max-width:736px;margin:0 auto;padding:0 6px}
 .ed{align-self:flex-end;width:min(100%,85%);background:var(--sv);border-radius:20px;padding:10px 12px}
 .ed textarea{width:100%;background:none;border:0;outline:0;resize:none;min-height:48px;padding:4px}
 .ed .row{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
@@ -57,8 +65,9 @@ header button{font-size:22px;width:44px;height:44px;border-radius:50%;flex:none}
 .hi small{display:block;font:15px system-ui;color:var(--mu);margin-top:12px}
 #err{color:var(--er);font-size:13px;padding:0 20px;cursor:pointer;word-break:break-word}
 #vs{color:var(--mu);font-size:13px;padding:0 20px;text-align:center}
-#form{display:flex;align-items:flex-end;gap:6px;background:var(--sf);border-radius:28px;margin:10px auto 14px;padding:6px 8px 6px 18px;box-shadow:0 2px 10px #0002;width:calc(100% - 24px);max-width:736px}
-#inp{flex:1;border:0;outline:0;background:none;resize:none;max-height:160px;padding:9px 0}
+#form{display:flex;align-items:flex-end;gap:6px;background:var(--sf);border-radius:28px;margin:10px auto 14px;padding:6px 8px 6px 10px;box-shadow:0 2px 10px #0002;width:calc(100% - 24px);max-width:736px}
+#att{width:40px;height:40px;border-radius:50%;color:var(--mu);flex:none;display:grid;place-items:center}
+#inp{flex:1;border:0;outline:0;background:none;resize:none;max-height:160px;padding:9px 4px}
 #send{width:40px;height:40px;border-radius:50%;background:var(--ac);color:#fff;font-size:20px;flex:none}
 #mic{width:40px;height:40px;border-radius:50%;color:var(--mu);flex:none;display:grid;place-items:center}
 #mic:disabled{opacity:.4}
@@ -68,7 +77,8 @@ header button{font-size:22px;width:44px;height:44px;border-radius:50%;flex:none}
 #rk{background:var(--ac);color:#fff}
 #viz{flex:1;height:44px;min-width:0}
 #rt{font-variant-numeric:tabular-nums;color:var(--mu);font-size:14px;min-width:38px;text-align:right}
-body.rec #inp,body.rec #mic,body.rec #send{display:none}
+body.rec #inp,body.rec #mic,body.rec #send,body.rec #att{display:none!important}
+body.rec #attbar{display:none!important}
 body.rec #recbar{display:flex}
 dialog{border:0;border-radius:20px;background:var(--bg);color:var(--tx);width:min(480px,94vw);padding:0;max-height:90dvh}
 dialog::backdrop{background:#0008}
@@ -97,6 +107,12 @@ dialog::backdrop{background:#0008}
 .cb.full{margin:0;border:0;border-radius:0;display:flex;flex-direction:column;height:92dvh}
 .cb.full .cbody{flex:1;max-height:none}
 #cdlg{width:min(900px,98vw);overflow:hidden}
+#rdlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;padding:0}
+#rdlg .rd{display:flex;flex-direction:column;height:100%}
+.rdh{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--sv)}
+.rdh b{flex:1;font-size:15px}
+.rdh button{padding:8px 12px;border-radius:10px;background:var(--bg)}
+#rfr{flex:1;width:100%;border:0;background:#fff}
 .hljs-keyword,.hljs-literal,.hljs-tag,.hljs-name,.hljs-selector-tag{color:var(--k)}
 .hljs-string,.hljs-regexp,.hljs-attr{color:var(--s)}
 .hljs-number,.hljs-symbol,.hljs-meta{color:var(--n)}
@@ -129,7 +145,11 @@ dialog::backdrop{background:#0008}
   <div id="msgs"></div>
   <div id="err"></div>
   <div id="vs"></div>
+  <div id="attbar"></div>
   <form id="form">
+    <button type="button" id="att" style="display:none" aria-label="Lampirkan file">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg>
+    </button>
     <textarea id="inp" rows="1" placeholder="Tanya apa saja"></textarea>
     <div id="recbar">
       <button type="button" id="rc" aria-label="Batal">✕</button>
@@ -142,6 +162,7 @@ dialog::backdrop{background:#0008}
     </button>
     <button id="send" type="submit">↑</button>
   </form>
+  <input id="file" type="file" multiple accept="*/*" hidden>
 </main>
 
 <dialog id="adlg">
@@ -151,7 +172,7 @@ dialog::backdrop{background:#0008}
     <label for="cu">Tambah koneksi</label>
     <input id="cu" placeholder="URL, mis. https://api.openai.com/v1">
     <input id="ck" type="password" placeholder="API key (sk-…)" autocomplete="off">
-    <p class="hint">Kosongkan URL: key sk-ant- otomatis ke Claude, key lain ke OpenAI. Semua model yang ditemukan langsung muncul di bagian atas chat. Model Codex otomatis memakai endpoint Responses.</p>
+    <p class="hint">Kosongkan URL: key sk-ant- otomatis ke Claude, key lain ke OpenAI. Semua model yang ditemukan langsung muncul di bagian atas chat.</p>
     <p class="hint" id="cs"></p>
     <div class="row">
       <button type="button" id="cc">Tutup</button>
@@ -179,6 +200,17 @@ dialog::backdrop{background:#0008}
 
 <dialog id="cdlg"></dialog>
 
+<dialog id="rdlg">
+  <div class="rd">
+    <div class="rdh">
+      <b>Pratinjau</b>
+      <button type="button" id="rnew">↗ Tab baru</button>
+      <button type="button" id="rcls">Tutup</button>
+    </div>
+    <iframe id="rfr" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+  </div>
+</dialog>
+
 <script>
 const $ = s => document.querySelector(s);
 const DEF_OPENAI = 'https://api.openai.com/v1';
@@ -205,17 +237,29 @@ const WMODELS = {
   tiny: { url: 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny-q5_1.bin', mb: 31 },
   base: { url: 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin', mb: 57 },
 };
+
+// Kemampuan model dibaca dari nama. Ubah pola di sini kalau ada model yang tidak terdeteksi.
+const MM_RX = /^(claude|gemini|gpt-4o|gpt-4\.1|gpt-5|pixtral|grok-4)|vision|(^|[-_])vl([-_]|$)|omni|glm-4v/i;
+const IMG_RX = /dall-e|gpt-image|imagen|flux|stable-diffusion|sdxl|qwen-image|wanx/i;
+const TEXT_RX = /\.(txt|md|json|csv|js|mjs|ts|jsx|tsx|html|css|py|java|kt|xml|ya?ml|sql|php|go|rs|c|cpp|h|sh|log)$/i;
+const RUNNABLE = ['html', 'css', 'javascript', 'js'];
+const isMM = m => MM_RX.test(m);
+const isImgModel = m => IMG_RX.test(m);
+const MEDIA = 'aichat-media';
+const SEND_LIMIT = 3.6e6; // batas body Vercel ±4 MB; base64 menambah ±37%
+
 const SPARK = cls => `<svg class="spark ${cls}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8z"/></svg>`;
 const ICO_COPY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
 const ICO_EXP = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 const ICO_RETRY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+const ICO_RUN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></svg>';
 
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const store = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
 function hostOf(u) { try { return new URL(u).hostname; } catch { return 'Koneksi'; } }
+function fmtTime(t) { return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'); }
 
-// migrasi format koneksi lama (models berupa string, type responses)
 function migrate(list) {
   return (Array.isArray(list) ? list : []).map(c => ({
     id: c.id || uid(),
@@ -233,6 +277,7 @@ let chats = load('chats', []);
 let sel = load('sel', '');
 let settings = Object.assign({ lang: 'id', region: 'ID', vmodel: 'tiny' }, load('settings', {}));
 let cur = null, busy = false, ctl = null, editIdx = -1, live = null, pend = false;
+let pendAtt = [], staging = 0, jszipP = null;
 const exp = new Set();
 
 function selection() {
@@ -249,6 +294,10 @@ function connType(c, m) {
   if (c.type === 'anthropic') return 'anthropic';
   return /codex/i.test(m) ? 'responses' : 'openai';
 }
+function canAttach() {
+  const s = selection();
+  return !!s && isMM(s.m) && !isImgModel(s.m) && connType(s.c, s.m) !== 'responses';
+}
 
 function sysPrompt() {
   const L = LANGS.find(x => x[0] === settings.lang), R = REGIONS.find(x => x[0] === settings.region);
@@ -259,7 +308,7 @@ function sysPrompt() {
   return p.join(' ');
 }
 
-/* ---------- render markdown & kode ---------- */
+/* ---------- render teks & kode ---------- */
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const inline = s => esc(s)
   .replace(/`([^`\n]+)`/g, '<code>$1</code>')
@@ -286,6 +335,18 @@ function toLines(code, lang, hl) {
   return html == null ? code.split('\n').map(esc) : splitHtml(html);
 }
 
+// daftar blok kode dalam satu teks, urutannya sama dengan segmen ganjil hasil split ```
+function parseBlocks(text) {
+  return text.split('```').flatMap((p, i) => {
+    if (!(i % 2)) return [];
+    const nl = p.indexOf('\n');
+    return [{
+      lang: (nl < 0 ? p : p.slice(0, nl)).trim().split(/\s/)[0].toLowerCase(),
+      code: (nl < 0 ? '' : p.slice(nl + 1)).replace(/\n$/, ''),
+    }];
+  });
+}
+
 async function copyText(t, btn) {
   try { await navigator.clipboard.writeText(t); }
   catch {
@@ -295,19 +356,29 @@ async function copyText(t, btn) {
   const o = btn.innerHTML; btn.textContent = '✓'; setTimeout(() => btn.innerHTML = o, 1400);
 }
 
-function codeBlock(lang, code, key, hl, full) {
+function codeBlock(lang, code, key, hl, full, blocks) {
   const lines = toLines(code, lang, hl);
   const box = document.createElement('div');
   box.className = 'cb' + (full ? ' full' : '');
   const head = document.createElement('div');
   head.className = 'ch';
   const b = document.createElement('b'); b.textContent = lang || 'code';
-  const bc = document.createElement('button'); bc.innerHTML = ICO_COPY; bc.setAttribute('aria-label', 'Salin kode');
+  const parts = [b];
+  if (!full && RUNNABLE.includes(lang)) {
+    const br = document.createElement('button');
+    br.innerHTML = ICO_RUN; br.title = 'Jalankan'; br.setAttribute('aria-label', 'Jalankan kode');
+    br.onclick = () => runPage(lang, code, blocks || []);
+    parts.push(br);
+  }
+  const bc = document.createElement('button');
+  bc.innerHTML = ICO_COPY; bc.setAttribute('aria-label', 'Salin kode');
   bc.onclick = () => copyText(code, bc);
+  parts.push(bc);
   const bx = document.createElement('button');
   if (full) { bx.textContent = '✕'; bx.onclick = () => $('#cdlg').close(); }
   else { bx.innerHTML = ICO_EXP; bx.setAttribute('aria-label', 'Layar penuh'); bx.onclick = () => openCode(lang, code); }
-  head.append(b, bc, bx);
+  parts.push(bx);
+  head.append(...parts);
   const body = document.createElement('div');
   const long = !full && lines.length > 10;
   body.className = 'cbody' + (long && !exp.has(key) ? ' col' : '');
@@ -330,18 +401,18 @@ function codeBlock(lang, code, key, hl, full) {
 function openCode(lang, code) {
   const d = $('#cdlg');
   d.innerHTML = '';
-  d.appendChild(codeBlock(lang, code, 'full', true, true));
+  d.appendChild(codeBlock(lang, code, 'full', true, true, []));
   d.showModal();
 }
 
-function renderMsgTo(el, text, key, hl) {
+function renderText(el, text, key, hl) {
+  const blocks = parseBlocks(text);
   el.innerHTML = '';
+  let bi = 0;
   text.split('```').forEach((p, i) => {
     if (i % 2) {
-      const nl = p.indexOf('\n');
-      const lang = (nl < 0 ? p : p.slice(0, nl)).trim().split(/\s/)[0];
-      const code = (nl < 0 ? '' : p.slice(nl + 1)).replace(/\n$/, '');
-      el.appendChild(codeBlock(lang, code, key + ':' + i, hl, false));
+      const b = blocks[bi++];
+      el.appendChild(codeBlock(b.lang, b.code, key + ':' + i, hl, false, blocks));
     } else if (p.trim()) {
       const d = document.createElement('div');
       d.className = 'ap';
@@ -351,7 +422,90 @@ function renderMsgTo(el, text, key, hl) {
   });
 }
 
-// isi satu balasan asisten: blok berpikir + jawaban / animasi berpikir
+/* ---------- jalankan HTML/CSS/JS ---------- */
+// sisipkan snippet sebelum tag penutup; kalau tag tidak ada, taruh di awal/akhir
+function inject(html, tag, snippet, atStart) {
+  const i = html.toLowerCase().lastIndexOf(tag);
+  if (i < 0) return atStart ? snippet + html : html + snippet;
+  return html.slice(0, i) + snippet + html.slice(i);
+}
+function pageFrom(lang, code, blocks) {
+  const css = blocks.filter(b => b.lang === 'css').map(b => b.code).join('\n');
+  const js = blocks.filter(b => b.lang === 'js' || b.lang === 'javascript').map(b => b.code).join('\n');
+  let html = lang === 'html' ? code
+    : '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body></body></html>';
+  if (css && !/<style[\s>]/i.test(html)) html = inject(html, '</head>', '<style>\n' + css + '\n</style>', true);
+  if (js && !/<script[\s>]/i.test(html)) html = inject(html, '</body>', '<script>\n' + js + '\n</script>', false);
+  return html;
+}
+// tab baru tetap dibungkus iframe terkunci: kode tidak bisa membaca localStorage (API key) situs ini
+function wrapTab(html) {
+  const attr = html.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pratinjau</title></head>' +
+    '<body style="margin:0"><iframe sandbox="allow-scripts allow-forms allow-modals allow-popups" ' +
+    'style="position:fixed;inset:0;width:100%;height:100%;border:0" srcdoc="' + attr + '"></iframe></body></html>';
+}
+function runPage(lang, code, blocks) {
+  const html = pageFrom(lang, code, blocks);
+  $('#rfr').srcdoc = html;
+  $('#rnew').onclick = () => {
+    const u = URL.createObjectURL(new Blob([wrapTab(html)], { type: 'text/html' }));
+    window.open(u, '_blank');
+    setTimeout(() => URL.revokeObjectURL(u), 60000);
+  };
+  $('#rcls').onclick = () => { $('#rdlg').close(); };
+  $('#rdlg').onclose = () => { $('#rfr').srcdoc = ''; };
+  $('#rdlg').showModal();
+}
+
+/* ---------- media (Cache API, tidak masuk localStorage) ---------- */
+const mediaUrl = id => location.origin + '/media/' + id;
+async function mediaPut(id, blob) {
+  const c = await caches.open(MEDIA);
+  await c.put(mediaUrl(id), new Response(blob, { headers: { 'Content-Type': blob.type || 'application/octet-stream' } }));
+}
+async function mediaGet(id) {
+  try { const c = await caches.open(MEDIA); const r = await c.match(mediaUrl(id)); return r ? r.blob() : null; }
+  catch { return null; }
+}
+async function mediaDel(id) { try { const c = await caches.open(MEDIA); await c.delete(mediaUrl(id)); } catch {} }
+const murl = new Map();
+function mediaSrc(id) {
+  if (!murl.has(id)) murl.set(id, mediaGet(id).then(b => b ? URL.createObjectURL(b) : ''));
+  return murl.get(id);
+}
+const toB64 = blob => new Promise((res, rej) => {
+  const fr = new FileReader();
+  fr.onload = () => res(String(fr.result).split(',')[1]);
+  fr.onerror = () => rej(fr.error);
+  fr.readAsDataURL(blob);
+});
+
+/* ---------- tampilan pesan ---------- */
+function attEl(a, user) {
+  if (a.kind === 'image') {
+    const wrap = document.createElement('div');
+    const img = new Image();
+    img.className = 'aimg'; img.alt = a.name;
+    mediaSrc(a.id).then(u => { if (u) img.src = u; });
+    wrap.appendChild(img);
+    if (!user) {
+      const dl = document.createElement('a');
+      dl.className = 'dlk'; dl.textContent = 'Unduh gambar';
+      dl.download = a.name || 'gambar.png';
+      mediaSrc(a.id).then(u => { if (u) dl.href = u; });
+      wrap.appendChild(dl);
+    }
+    return wrap;
+  }
+  const c = document.createElement('div');
+  c.className = 'chip';
+  const s = document.createElement('span');
+  s.textContent = (a.kind === 'pdf' ? '📄 ' : a.kind === 'audio' ? '🎵 ' : '📎 ') + a.name;
+  c.appendChild(s);
+  return c;
+}
+
 function renderAssistant(el, m, key, streaming) {
   el.innerHTML = '';
   if (m.th) {
@@ -369,28 +523,34 @@ function renderAssistant(el, m, key, streaming) {
     det.append(sum, tb);
     el.appendChild(det);
   }
-  if (!m.t) {
+  (m.a || []).forEach(a => el.appendChild(attEl(a, false)));
+  if (!m.t && !(m.a && m.a.length)) {
     if (streaming && !m.th) {
       el.insertAdjacentHTML('beforeend',
-        '<div class="think">' + SPARK('spin') + '<span class="shim">Sedang berpikir…</span></div>');
+        '<div class="think">' + SPARK('spin') + '<span class="shim">' + (m.label || 'Sedang berpikir…') + '</span></div>');
     }
     return;
   }
-  const box = document.createElement('div');
-  renderMsgTo(box, m.t, key, !streaming);
-  el.appendChild(box);
+  if (m.t) {
+    const box = document.createElement('div');
+    renderText(box, m.t, key, !streaming);
+    el.appendChild(box);
+  }
 }
 
-function actsBar(i) {
+function actsBar(i, m) {
   const bar = document.createElement('div');
   bar.className = 'acts';
-  const bc = document.createElement('button');
-  bc.innerHTML = ICO_COPY; bc.title = 'Salin jawaban'; bc.setAttribute('aria-label', 'Salin jawaban');
-  bc.onclick = () => copyText(cur.m[i].t, bc);
+  if (m.t) {
+    const bc = document.createElement('button');
+    bc.innerHTML = ICO_COPY; bc.title = 'Salin jawaban'; bc.setAttribute('aria-label', 'Salin jawaban');
+    bc.onclick = () => copyText(cur.m[i].t, bc);
+    bar.appendChild(bc);
+  }
   const br = document.createElement('button');
   br.innerHTML = ICO_RETRY; br.title = 'Coba lagi'; br.setAttribute('aria-label', 'Coba lagi');
   br.onclick = () => retry(i);
-  bar.append(bc, br);
+  bar.appendChild(br);
   return bar;
 }
 
@@ -487,17 +647,21 @@ function renderMsgs() {
   cur.m.forEach((m, i) => {
     if (m.r === 'user') {
       if (editIdx === i) { el.appendChild(editBox(i)); return; }
+      const w = document.createElement('div');
+      w.className = 'uwrap';
+      (m.a || []).forEach(a => w.appendChild(attEl(a, true)));
       const d = document.createElement('div');
       d.className = 'u';
       d.textContent = m.t;
       bindLong(d, i);
-      el.appendChild(d);
+      w.appendChild(d);
+      el.appendChild(w);
     } else {
       const w = document.createElement('div');
       w.className = 'a';
       const streaming = busy && live && live.reply === m && live.chat === cur;
       renderAssistant(w, m, cur.id + ':' + i, streaming);
-      if (!streaming && m.t) w.appendChild(actsBar(i));
+      if (!streaming && (m.t || (m.a && m.a.length))) w.appendChild(actsBar(i, m));
       el.appendChild(w);
     }
   });
@@ -516,12 +680,175 @@ function paintLast() {
   });
 }
 
+function renderAtt() {
+  const el = $('#attbar');
+  el.innerHTML = '';
+  pendAtt.forEach((p, i) => {
+    const c = document.createElement('div');
+    c.className = 'chip';
+    const s = document.createElement('span');
+    s.textContent = (p.kind === 'image' ? '🖼 ' : '📎 ') + p.name;
+    const x = document.createElement('button');
+    x.textContent = '✕'; x.setAttribute('aria-label', 'Hapus lampiran');
+    x.onclick = () => { if (p.id) mediaDel(p.id); pendAtt.splice(i, 1); renderAtt(); };
+    c.append(s, x);
+    el.appendChild(c);
+  });
+  el.style.display = pendAtt.length ? 'flex' : 'none';
+}
+
+function updateAttach() {
+  const ok = canAttach();
+  $('#att').style.display = ok ? '' : 'none';
+  if (!ok && pendAtt.length) { pendAtt.forEach(p => p.id && mediaDel(p.id)); pendAtt = []; }
+  renderAtt();
+}
+
 function renderAll() {
-  renderModels(); renderList(); renderMsgs();
+  renderModels(); renderList(); renderMsgs(); updateAttach();
   $('#send').textContent = busy ? '■' : '↑';
+  const s = selection();
+  $('#inp').placeholder = s && isImgModel(s.m) ? 'Deskripsikan gambar yang ingin dibuat…' : 'Tanya apa saja';
 }
 const showErr = t => { $('#err').textContent = t || ''; };
 const setVS = t => { $('#vs').textContent = t || ''; };
+
+/* ---------- lampiran ---------- */
+async function stageBlob(kind, blob, name, mime) {
+  const id = uid();
+  await mediaPut(id, blob);
+  return { id, kind, name, mime, size: blob.size };
+}
+function loadImg(f) {
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(f), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(u); res(im); };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('gambar tidak bisa dibaca')); };
+    im.src = u;
+  });
+}
+async function stageImage(f) {
+  const im = await loadImg(f);
+  const sc = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(im.naturalWidth * sc); c.height = Math.round(im.naturalHeight * sc);
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(im, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88));
+  return stageBlob('image', blob, f.name, 'image/jpeg');
+}
+async function stageVideo(f) {
+  const u = URL.createObjectURL(f);
+  const v = document.createElement('video');
+  v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = u;
+  try {
+    await new Promise((res, rej) => {
+      v.onloadedmetadata = res;
+      v.onerror = () => rej(new Error('video tidak bisa dibaca di browser ini'));
+    });
+    if (!v.videoWidth) throw new Error('video tidak punya gambar yang bisa dibaca');
+    const N = 6, dur = isFinite(v.duration) ? v.duration : 1, out = [];
+    for (let i = 0; i < N; i++) {
+      const t = dur * (i + 0.5) / N;
+      await new Promise(res => { v.onseeked = res; v.currentTime = t; });
+      const sc = Math.min(1, 768 / Math.max(v.videoWidth, v.videoHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(v.videoWidth * sc); c.height = Math.round(v.videoHeight * sc);
+      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+      const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.85));
+      out.push(await stageBlob('image', blob, f.name + ' · ' + fmtTime(t), 'image/jpeg'));
+    }
+    return out;
+  } finally {
+    URL.revokeObjectURL(u);
+    v.removeAttribute('src');
+  }
+}
+async function stageAudio(f) {
+  const text = await transcribe(f, f.name);
+  return { kind: 'audio', name: f.name, mime: f.type, x: '[Transkripsi audio ' + f.name + ']\n' + (text || '(tidak ada suara terdeteksi)') };
+}
+async function stageText(f) {
+  const s = (await f.text()).slice(0, 100000);
+  return { kind: 'file', name: f.name, mime: f.type || 'text/plain', x: '[Lampiran ' + f.name + ']\n```\n' + s + '\n```' };
+}
+let jszipLoad = null;
+function loadJSZip() {
+  if (window.JSZip) return Promise.resolve(window.JSZip);
+  if (!jszipLoad) jszipLoad = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+    s.onload = () => res(window.JSZip);
+    s.onerror = () => { jszipLoad = null; rej(new Error('gagal memuat JSZip')); };
+    document.head.appendChild(s);
+  });
+  return jszipLoad;
+}
+async function stageZip(f) {
+  const JSZip = await loadJSZip();
+  const z = await JSZip.loadAsync(f);
+  const names = Object.keys(z.files).filter(n => !z.files[n].dir);
+  let body = '', budget = 80000;
+  for (const n of names) {
+    if (!TEXT_RX.test(n)) continue;
+    const s = await z.files[n].async('string');
+    if (s.length > budget) continue;
+    budget -= s.length;
+    body += '\n\n--- ' + n + ' ---\n' + s;
+  }
+  const list = names.slice(0, 300).join('\n');
+  return { kind: 'file', name: f.name, mime: 'application/zip', x: '[Isi ZIP ' + f.name + ']\nDaftar file:\n' + list + body };
+}
+async function stageFile(f) {
+  const t = f.type || '';
+  if (t.startsWith('image/')) return [await stageImage(f)];
+  if (t === 'application/pdf' || /\.pdf$/i.test(f.name)) {
+    if (f.size > 2.5e6) throw new Error('PDF maksimal 2,5 MB');
+    return [await stageBlob('pdf', f, f.name, 'application/pdf')];
+  }
+  if (t.startsWith('video/')) return stageVideo(f);
+  if (t.startsWith('audio/')) return [await stageAudio(f)];
+  if (/zip/.test(t) || /\.zip$/i.test(f.name)) return [await stageZip(f)];
+  if (t.startsWith('text/') || TEXT_RX.test(f.name)) return [await stageText(f)];
+  throw new Error('format ' + (t || 'tidak dikenal') + ' belum didukung');
+}
+async function addFiles(files) {
+  if (!canAttach()) return;
+  const list = [...files];
+  for (const f of list) {
+    staging++; setVS('Memproses ' + f.name + '…');
+    try { pendAtt.push(...await stageFile(f)); }
+    catch (e) { showErr(f.name + ': ' + (e.message || e)); }
+    finally { staging--; setVS(staging ? 'Memproses lampiran…' : ''); }
+  }
+  renderAtt();
+}
+
+/* ---------- bentuk pesan untuk API ---------- */
+function partFor(a, b64, kind) {
+  if (a.kind === 'pdf') return kind === 'anthropic'
+    ? { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: b64 } }
+    : { type: 'file', file: { filename: a.name, file_data: 'data:application/pdf;base64,' + b64 } };
+  return kind === 'anthropic'
+    ? { type: 'image', source: { type: 'base64', media_type: a.mime || 'image/jpeg', data: b64 } }
+    : { type: 'image_url', image_url: { url: 'data:' + (a.mime || 'image/jpeg') + ';base64,' + b64 } };
+}
+async function buildMessages(msgs, kind, mm) {
+  const out = [];
+  for (const m of msgs) {
+    if (m.r !== 'user') { if (m.t) out.push({ role: 'assistant', content: m.t }); continue; }
+    const text = (m.x ? m.x + '\n\n' : '') + m.t;
+    const parts = [];
+    if (mm) for (const a of m.a || []) {
+      if (a.kind !== 'image' && a.kind !== 'pdf') continue;
+      const blob = await mediaGet(a.id);
+      if (blob) parts.push(partFor(a, await toB64(blob), kind));
+    }
+    out.push({ role: 'user', content: parts.length ? [...parts, { type: 'text', text }] : text });
+  }
+  return out;
+}
 
 /* ---------- kirim, edit, coba lagi ---------- */
 function parseDelta(kind, j) {
@@ -535,71 +862,106 @@ function parseDelta(kind, j) {
   return { t: d.content || '', th: d.reasoning_content || d.reasoning || '' };
 }
 
+async function runChat(s, chat, reply) {
+  const kind = connType(s.c, s.m);
+  const mm = isMM(s.m) && kind !== 'responses' && !isImgModel(s.m);
+  const messages = await buildMessages(chat.m.slice(0, -1), kind, mm);
+  const res = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      type: kind, baseUrl: s.c.baseUrl, key: s.c.key, model: s.m,
+      messages, system: sysPrompt(),
+    }),
+    signal: ctl.signal,
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + (await res.text()).slice(0, 300));
+  const rd = res.body.getReader(), dec = new TextDecoder();
+  let buf = '';
+  for (;;) {
+    const { done, value } = await rd.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    const lines = buf.split('\n');
+    buf = lines.pop();
+    for (const ln of lines) {
+      if (!ln.startsWith('data:')) continue;
+      const d = ln.slice(5).trim();
+      if (!d || d === '[DONE]') continue;
+      let p;
+      try { p = parseDelta(kind, JSON.parse(d)); } catch { continue; }
+      if (p.th) reply.th += p.th;
+      if (p.t) reply.t += p.t;
+      if (p.t || p.th) paintLast();
+    }
+  }
+}
+
+async function runImage(s, chat, reply) {
+  const prompt = chat.m[chat.m.length - 2].t;
+  const res = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mode: 'image', type: s.c.type, baseUrl: s.c.baseUrl, key: s.c.key, model: s.m, prompt }),
+    signal: ctl.signal,
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + (await res.text()).slice(0, 300));
+  const j = await res.json();
+  const d = (j.data && j.data[0]) || {};
+  let blob = null;
+  if (d.b64_json) blob = await (await fetch('data:image/png;base64,' + d.b64_json)).blob();
+  else if (d.url) { try { blob = await (await fetch(d.url)).blob(); } catch {} }
+  if (blob) {
+    const id = uid();
+    await mediaPut(id, blob);
+    reply.a = [{ id, kind: 'image', name: 'gambar.png', mime: blob.type || 'image/png' }];
+  } else if (d.url) {
+    reply.t = 'Gambar tersedia di: ' + d.url;
+  } else {
+    throw new Error('penyedia tidak mengembalikan gambar');
+  }
+}
+
 async function run() {
   const s = selection();
   if (!s) { showErr('Tambah API key dan URL dulu (menu → API & model).'); return; }
-  const chat = cur, reply = { r: 'assistant', t: '', th: '' };
+  const chat = cur, reply = { r: 'assistant', t: '', th: '', label: isImgModel(s.m) ? 'Membuat gambar…' : 'Sedang berpikir…' };
   chat.m.push(reply);
   live = { chat, reply };
   busy = true; ctl = new AbortController(); showErr(''); renderAll();
-  const kind = connType(s.c, s.m);
-  const hist = chat.m.slice(0, -1).map(x => ({ role: x.r, content: x.t }));
   try {
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        type: kind, baseUrl: s.c.baseUrl, key: s.c.key, model: s.m,
-        messages: hist, system: sysPrompt(),
-      }),
-      signal: ctl.signal,
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + (await res.text()).slice(0, 300));
-    const rd = res.body.getReader(), dec = new TextDecoder();
-    let buf = '';
-    for (;;) {
-      const { done, value } = await rd.read();
-      if (done) break;
-      buf += dec.decode(value, { stream: true });
-      const lines = buf.split('\n');
-      buf = lines.pop();
-      for (const ln of lines) {
-        if (!ln.startsWith('data:')) continue;
-        const d = ln.slice(5).trim();
-        if (!d || d === '[DONE]') continue;
-        let p;
-        try { p = parseDelta(kind, JSON.parse(d)); } catch { continue; }
-        if (p.th) reply.th += p.th;
-        if (p.t) reply.t += p.t;
-        if (p.t || p.th) paintLast();
-      }
-    }
+    if (isImgModel(s.m)) await runImage(s, chat, reply);
+    else await runChat(s, chat, reply);
   } catch (e) {
     if (e.name !== 'AbortError') showErr(e.message);
   } finally {
-    if (!reply.t && !reply.th) {
-      const i = chat.m.indexOf(reply);
-      if (i >= 0) chat.m.splice(i, 1);
-    }
+    const empty = !reply.t && !reply.th && !(reply.a && reply.a.length);
+    if (empty) { const i = chat.m.indexOf(reply); if (i >= 0) chat.m.splice(i, 1); }
+    delete reply.label;
     busy = false; ctl = null; live = null;
-    store('chats', chats.slice(0, 50));
+    if (!store('chats', chats.slice(0, 50))) showErr('Penyimpanan browser penuh. Hapus chat lama.');
     renderAll();
   }
 }
 
 function send(text) {
   if (busy) return;
+  const total = pendAtt.reduce((n, p) => n + (p.size || 0), 0) * 1.37;
+  if (total > SEND_LIMIT) { showErr('Lampiran terlalu besar untuk satu pesan (batas ±4 MB). Kurangi jumlah atau ukurannya.'); return; }
   if (!cur) { cur = { id: uid(), title: text.slice(0, 40), m: [] }; chats.unshift(cur); }
-  cur.m.push({ r: 'user', t: text });
+  const a = pendAtt.map(p => ({ id: p.id, kind: p.kind, name: p.name, mime: p.mime }));
+  const x = pendAtt.map(p => p.x).filter(Boolean).join('\n\n');
+  cur.m.push({ r: 'user', t: text, a: a.length ? a : undefined, x: x || undefined });
+  pendAtt = []; renderAtt();
   run();
 }
-// i = indeks pesan user yang sudah final; hapus jawaban setelahnya lalu generate ulang
+// i = indeks pesan user; jawaban setelahnya dihapus lalu dibuat ulang
 function regen(i) {
   if (busy) return;
   cur.m.length = i + 1;
   run();
 }
-// k = indeks jawaban asisten; pesan user tepat sebelumnya dipakai ulang
+// k = indeks jawaban asisten; pesan user sebelumnya dipakai ulang
 function retry(k) {
   if (busy || k < 1) return;
   cur.m.length = k;
@@ -610,11 +972,12 @@ function retry(k) {
 $('#form').onsubmit = e => {
   e.preventDefault();
   if (busy) { ctl && ctl.abort(); return; }
+  if (staging) { showErr('Lampiran masih diproses…'); return; }
   const t = $('#inp').value.trim();
-  if (!t) return;
+  if (!t && !pendAtt.length) return;
   $('#inp').value = ''; $('#inp').style.height = 'auto';
   editIdx = -1;
-  send(t);
+  send(t || 'Tolong analisis lampiran ini.');
 };
 $('#inp').addEventListener('input', e => {
   e.target.style.height = 'auto';
@@ -625,7 +988,9 @@ $('#inp').addEventListener('keydown', e => {
     e.preventDefault(); $('#form').requestSubmit();
   }
 });
-$('#model').onchange = e => { sel = e.target.value; store('sel', sel); };
+$('#att').onclick = () => $('#file').click();
+$('#file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+$('#model').onchange = e => { sel = e.target.value; store('sel', sel); renderAll(); };
 const newChat = () => { cur = null; editIdx = -1; showErr(''); document.body.classList.remove('open'); renderAll(); };
 $('#new').onclick = newChat;
 $('#new2').onclick = newChat;
@@ -701,7 +1066,7 @@ $('#cok').onclick = async () => {
   const key = $('#ck').value.trim();
   if (!key) { apiMsg('Isi API key dulu.'); return; }
   const isAnt = /anthropic/i.test(baseUrl) || key.startsWith('sk-ant-');
-  let url = baseUrl || (isAnt ? DEF_ANT : DEF_OPENAI);
+  const url = baseUrl || (isAnt ? DEF_ANT : DEF_OPENAI);
   try { new URL(url); } catch { apiMsg('URL tidak valid.'); return; }
   const c = { id: uid(), name: hostOf(url), baseUrl: url, key, type: isAnt ? 'anthropic' : 'openai', models: [] };
   apiMsg('Mengambil daftar model…');
@@ -754,16 +1119,19 @@ async function getTranscriber() {
   try { return await trLoading; } catch (e) { trLoading = null; throw e; }
 }
 
-async function transcribeBlob(blob) {
+async function transcribe(blob, name) {
+  const t = await getTranscriber();
+  setVS('Mengubah suara jadi teks…');
+  const L = LANGS.find(x => x[0] === settings.lang);
+  const r = await t.transcribe(new File([blob], name, { type: blob.type }), { lang: L ? L[3] : 'auto' });
+  setVS('');
+  return (r.transcription || []).map(s => s.text).join(' ').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+async function transcribeMic(blob) {
+  const ext = blob.type.includes('mp4') ? 'm4a' : (blob.type.includes('ogg') ? 'ogg' : 'webm');
   try {
-    const t = await getTranscriber();
-    setVS('Mengubah suara jadi teks…');
-    const L = LANGS.find(x => x[0] === settings.lang);
-    const lang = L ? L[3] : 'auto';
-    const ext = blob.type.includes('mp4') ? 'm4a' : (blob.type.includes('ogg') ? 'ogg' : 'webm');
-    const r = await t.transcribe(new File([blob], 'rec.' + ext, { type: blob.type }), { lang });
-    const text = (r.transcription || []).map(s => s.text).join(' ')
-      .replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    const text = await transcribe(blob, 'rec.' + ext);
     if (!text) showErr('Suara tidak terdeteksi, coba lagi.');
     else {
       const inp = $('#inp');
@@ -824,7 +1192,7 @@ async function micStart() {
   mr.start();
   document.body.classList.add('rec');
   vizLoop();
-  getTranscriber().catch(() => {}); // pemanasan selagi merekam
+  getTranscriber().catch(() => {});
 }
 
 function micStop(keep) {
@@ -838,7 +1206,7 @@ function micStop(keep) {
     try { r.ctx.close(); } catch {}
     if (!keep || !r.chunks.length) { setVS(''); return; }
     vbusy = true; $('#mic').disabled = true;
-    await transcribeBlob(new Blob(r.chunks, { type: r.mr.mimeType || 'audio/webm' }));
+    await transcribeMic(new Blob(r.chunks, { type: r.mr.mimeType || 'audio/webm' }));
     vbusy = false; $('#mic').disabled = false;
   };
   r.mr.onstop = done;
@@ -853,4 +1221,4 @@ window.addEventListener('load', () => renderMsgs());
 renderAll();
 </script>
 </body>
-</html>
+    </html>
